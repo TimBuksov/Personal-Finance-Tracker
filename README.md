@@ -27,7 +27,17 @@ curl 'http://localhost:8080/api/summary?month=2026-11'
 `mvn test`
 
 ## Next upgrades
-User accounts, charts, export CSV, integration tests, production PostgreSQL.
+User accounts, charts, export CSV, broader integration coverage, production PostgreSQL.
 
 ## Security note
 This is a **single-user local demo without authentication**. Do not deploy it publicly or use it for sensitive financial data.
+
+## Code formatting
+
+Run these commands from the project root. The Java check and API tests also run in GitHub Actions.
+
+```bash
+mvn spotless:apply
+mvn spotless:check test
+npx --yes prettier@3.6.2 --write 'src/main/resources/static/**/*.{js,jsx,html,css}'
+```

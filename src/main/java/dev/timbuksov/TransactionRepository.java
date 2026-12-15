@@ -1,4 +1,11 @@
 package dev.timbuksov;
-import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.time.LocalDate;
 import java.util.List;
-public interface TransactionRepository extends JpaRepository<Transaction,Long> {List<Transaction> findAllByOrderByDateDescIdDesc();}
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface TransactionRepository extends JpaRepository<Transaction, Long> {
+  List<Transaction> findAllByOrderByDateDescIdDesc();
+
+  List<Transaction> findByDateGreaterThanEqualAndDateLessThan(LocalDate start, LocalDate end);
+}
